@@ -22,4 +22,4 @@ public class My_Megis : PhysicsGame
         Keyboard.Listen(Key.Escape, ButtonState.Pressed, ConfirmExit, "Lopeta peli");
     }
 }
-
+    /// läski
