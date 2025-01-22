@@ -43,4 +43,45 @@ public class My_Megis : PhysicsGame
     { 
         pelaaja1.Jump(voima);
     }
+
+    {
+    public class Weapon : Jypel.GameObject
+    {
+        public int damage = 10; // Aseen vahinko
+        public float range = 1.5f; // Lyöntialue
+
+        public void Attack(Vector2 direction)
+        {
+            // Tämä tarkistaa, osuuko ase johonkin objektiin lyöntialueella.
+            var hitObjects = Physics2D.OverlapCircleAll(transform.position, range);
+            foreach (var hit in hitObjects)
+            {
+                if (hit.CompareTag("Enemy")) // Tarkista, osuiko viholliseen
+                {
+                     hit.GetComponent<Enemy>().TakeDamage(damage);
+                     hit.GetComponent<Enemy>().TakeDamage(damage);
+                }
+            }
+        }
+    }
+
+    public class Enemy : Jypel.GameObject
+    {
+        public int health = 100;
+
+        public void TakeDamage(int damage)
+        {
+            health -= damage;
+            if (health <= 0)
+            {
+                Die();
+            }
+        }
+
+        private void Die()
+        {
+            // Vihollisen kuolema
+            Destroy(gameObject);
+        }
+    }
 }
