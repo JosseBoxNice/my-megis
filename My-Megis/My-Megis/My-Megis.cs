@@ -1,6 +1,9 @@
-
+using System;
+using System.Collections.Generic;
 using Jypeli;
-
+using Jypeli.Assets;
+using Jypeli.Controls;
+using Jypeli.Widgets;
 
 namespace My_Megis;
 
@@ -9,9 +12,11 @@ namespace My_Megis;
 /// <summary>
 /// 
 /// </summary>
+   
 public class My_Megis : PhysicsGame
 {
     private PlatformCharacter pelaaja1;
+    AssaultRifle pelaajan1Ase;
     public override void Begin()
     {
         
@@ -22,6 +27,14 @@ public class My_Megis : PhysicsGame
         
         pelaaja1 = new PlatformCharacter(40, 40);
         Add(pelaaja1);
+        
+        pelaajan1Ase = new AssaultRifle(30, 10);
+        pelaajan1Ase.FireRate = 5;
+        pelaajan1Ase.ProjectileCollision = AmmusOsui;
+        pelaajan1Ase.Position = pelaaja1.Position;
+        pelaaja1.Add(pelaajan1Ase);
+         
+        Keyboard.Listen(Key.T, ButtonState.Down, AmmuAseella, "Ammu", pelaaja1);
   
         Keyboard.Listen(Key.A, ButtonState.Down, LiikutaPelaajaa, null, new Vector(-30000, 0));
         Keyboard.Listen(Key.D, ButtonState.Down, LiikutaPelaajaa, null, new Vector(30000, 0));
@@ -42,5 +55,22 @@ public class My_Megis : PhysicsGame
     public void Hyppy(double voima)
     { 
         pelaaja1.Jump(voima);
+    }
+    
+    void AmmusOsui (PhysicsObject ammus, PhysicsObject kohde)
+    {
+        //ammus.destroy();
+    }
+    
+    void AmmuAseella(PlatformCharacter pelaaja)
+    {
+        PhysicsObject ammus = pelaaja.Weapon.Shoot();
+    
+        if(ammus != null)
+        {
+            //ammus.Size *= 3;
+            //ammus.Image = ...
+            //ammus.MaximumLifetime = TimeSpan.FromSeconds(2.0);
+        }
     }
 }
