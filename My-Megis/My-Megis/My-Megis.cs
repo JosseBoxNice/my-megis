@@ -1,9 +1,7 @@
-using System;
-using System.Collections.Generic;
+
 using Jypeli;
 using Jypeli.Assets;
-using Jypeli.Controls;
-using Jypeli.Widgets;
+
 
 namespace My_Megis;
 
@@ -22,7 +20,7 @@ public class My_Megis : PhysicsGame
         
         ///Tason luontia
         Level.CreateBorders(0, true); 
-        Level.Background.Color = Color.SkyBlue; 
+        Level.Background.Color = Color.SkyBlue;
         Gravity = new Vector(0.0, -981.0);
         
         ///Pelaajan luonti
@@ -33,7 +31,7 @@ public class My_Megis : PhysicsGame
         pelaajan1Ase = new AssaultRifle(30, 10);
         pelaajan1Ase.FireRate = 5;
         pelaajan1Ase.ProjectileCollision = AmmusOsui;
-        pelaajan1Ase.Position = new(50, 0);
+        pelaajan1Ase.Position = new(20, 0);
         pelaaja1.Add(pelaajan1Ase);
         
         ///Zombi vihun luonti
@@ -43,7 +41,7 @@ public class My_Megis : PhysicsGame
         Add(zombi);
         
         ///Controllit
-        Mouse.Listen(MouseButton.Left, ButtonState.Down, AmmuAseella, "Ammu", pelaajan1Ase);
+        Keyboard.Listen(Key.T, ButtonState.Down, AmmuAseella, "Ammu", pelaajan1Ase);
   
         Keyboard.Listen(Key.A, ButtonState.Down, LiikutaPelaajaa, null, new Vector(-30000, 0));
         Keyboard.Listen(Key.D, ButtonState.Down, LiikutaPelaajaa, null, new Vector(30000, 0));
@@ -72,7 +70,8 @@ public class My_Megis : PhysicsGame
     
     void AmmusOsui (PhysicsObject ammus, PhysicsObject kohde)
     {
-        //ammus.destroy();
+        ammus.Destroy();
+        kohde.Destroy();
     }
     
     ///Aseen ampuminen
