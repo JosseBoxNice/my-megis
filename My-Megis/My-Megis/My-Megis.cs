@@ -25,24 +25,25 @@ public class My_Megis : PhysicsGame
         
         //Pelaajan luonti
         pelaaja1 = new PlatformCharacter(40, 40);
+        pelaaja1.Image = LoadImage("tammone_vitun_kreisi_tyyppi");
         Add(pelaaja1);
 
         LuoZombi(1, 10, 100);
         LuoZombi(3, 300, 10);
         
         //Aseen luotni ja sen sijainti
-        pelaajan1Ase = new AssaultRifle(30, 10);
-        pelaajan1Ase.FireRate = 1.5;
-        pelaajan1Ase.ProjectileCollision = AmmusOsui;
-        pelaajan1Ase.Position = new(20, 0);
-        pelaaja1.Add(pelaajan1Ase);
-        
+        pelaaja1.Weapon = new AssaultRifle(30, 10);
+        pelaaja1.Weapon.FireRate = 2;
+        pelaaja1.Weapon.ProjectileCollision = AmmusOsui;
+        pelaaja1.Weapon.Ammo.Value = 10;
+        pelaaja1.Weapon.Position = pelaaja1.Position;
+        pelaaja1.Add(pelaaja1.Weapon);
         
         //Controllit
-        Keyboard.Listen(Key.T, ButtonState.Down, AmmuAseella, "Ammu", pelaajan1Ase);
+        Keyboard.Listen(Key.T, ButtonState.Down, AmmuAseella, "Ammu", pelaaja1.Weapon);
   
-        Keyboard.Listen(Key.A, ButtonState.Down, LiikutaPelaajaa, null, new Vector(-30000, 0));
-        Keyboard.Listen(Key.D, ButtonState.Down, LiikutaPelaajaa, null, new Vector(30000, 0));
+        Keyboard.Listen(Key.A, ButtonState.Down, LiikutaPelaajaa, null, -100.0);
+        Keyboard.Listen(Key.D, ButtonState.Down, LiikutaPelaajaa, null, 100.0);
         Keyboard.Listen(Key.Space, ButtonState.Pressed, () => Hyppy(300), "Pelaaja hyppää");
         
         //Kameran liike pelaajaan
@@ -55,9 +56,9 @@ public class My_Megis : PhysicsGame
     }
 
     //Pelaajan liike
-    public void LiikutaPelaajaa(Vector vector)
+    public void LiikutaPelaajaa(double vector)
     {
-        pelaaja1.Push(vector);
+        pelaaja1.Walk(vector);
     }
 
     //Pelaajan hyppy
@@ -76,9 +77,9 @@ public class My_Megis : PhysicsGame
     }
     
     //Aseen ampuminen
-    void AmmuAseella(AssaultRifle pelaajan1Ase)
+    void AmmuAseella(AssaultRifle pelaaja1.Weapon)
     {
-        PhysicsObject ammus = pelaajan1Ase.Shoot();
+        PhysicsObject ammus = pelaaja1.Weapon.Shoot();
     
         if(ammus != null)
         {
