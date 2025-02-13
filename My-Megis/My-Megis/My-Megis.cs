@@ -6,15 +6,16 @@ using Jypeli.Assets;
 namespace My_Megis;
 
 /// @author gr301859
-/// @version 21.01.2025
+/// @version 13.2.2025
 /// <summary>
 /// 
 /// </summary>
+
+
    
 public class My_Megis : PhysicsGame
 {
     private PlatformCharacter pelaaja1;
-    private AssaultRifle pelaajan1Ase;
     public override void Begin()
     {
         
@@ -30,6 +31,11 @@ public class My_Megis : PhysicsGame
 
         LuoZombi(1, 10, 100);
         LuoZombi(3, 300, 10);
+
+        PhysicsObject goblin = new PhysicsObject(30, 35);
+        goblin.Image = LoadImage("goblininpoikanen");
+        goblin.Tag = "goblin";
+        Add(goblin);
         
         //Aseen luotni ja sen sijainti
         pelaaja1.Weapon = new AssaultRifle(30, 10);
@@ -40,7 +46,7 @@ public class My_Megis : PhysicsGame
         pelaaja1.Add(pelaaja1.Weapon);
         
         //Controllit
-        Keyboard.Listen(Key.T, ButtonState.Down, AmmuAseella, "Ammu", pelaaja1.Weapon);
+        Keyboard.Listen(Key.T, ButtonState.Down, AmmuAseella, "Ammu", pelaaja1);
   
         Keyboard.Listen(Key.A, ButtonState.Down, LiikutaPelaajaa, null, -100.0);
         Keyboard.Listen(Key.D, ButtonState.Down, LiikutaPelaajaa, null, 100.0);
@@ -77,10 +83,10 @@ public class My_Megis : PhysicsGame
     }
     
     //Aseen ampuminen
-    void AmmuAseella(AssaultRifle pelaaja1.Weapon)
+    void AmmuAseella(PlatformCharacter pelaaja)
     {
-        PhysicsObject ammus = pelaaja1.Weapon.Shoot();
-    
+        PhysicsObject ammus = pelaaja.Weapon.Shoot();
+
         if(ammus != null)
         {
             //ammus.Size *= 3;
