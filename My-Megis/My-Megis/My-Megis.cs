@@ -1,7 +1,10 @@
-
+using System;
+using System.Collections.Generic;
+using System.Data;
 using Jypeli;
 using Jypeli.Assets;
-
+using Jypeli.Controls;
+using Jypeli.Widgets;
 
 namespace My_Megis;
 
@@ -11,7 +14,17 @@ namespace My_Megis;
 /// 
 /// </summary>
 
+public class Vihu : PhysicsObject
+{
+    public IntMeter elamalaskuri = new IntMeter(4, 0, 4);
+    public IntMeter Elamalaskuri { get { return elamalaskuri; } }
 
+    public Vihu(double leveys, double korkeus)
+        : base(leveys, korkeus)
+    {
+        elamalaskuri.LowerLimit += delegate { this.Destroy(); };
+    }
+}
    
 public class My_Megis : PhysicsGame
 {
@@ -28,20 +41,23 @@ public class My_Megis : PhysicsGame
         pelaaja1 = new PlatformCharacter(40, 40);
         pelaaja1.Image = LoadImage("tammone_vitun_kreisi_tyyppi");
         Add(pelaaja1);
-
-        LuoZombi(1, 10, 100);
+        
         LuoZombi(3, 300, 10);
-
-        PhysicsObject goblin = new PhysicsObject(30, 35);
-        goblin.Image = LoadImage("goblininpoikanen");
-        goblin.Tag = "goblin";
-        Add(goblin);
+        
+        Vihu hemmo = new Vihu(30, 35);
+        hemmo.X = -10;
+        hemmo.Color = Color.Red;
+        hemmo.Elamalaskuri.Value--;
+        hemmo.Tag = "hemmo";
+        hemmo.Image = LoadImage("goblininpoikanen");
+        AddCollisionHandler(hemmo, VihuTormaa);
+        Add(hemmo);
         
         //Aseen luotni ja sen sijainti
         pelaaja1.Weapon = new AssaultRifle(30, 10);
         pelaaja1.Weapon.FireRate = 2;
         pelaaja1.Weapon.ProjectileCollision = AmmusOsui;
-        pelaaja1.Weapon.Ammo.Value = 10;
+        pelaaja1.Weapon.Ammo.Value = 100;
         pelaaja1.Weapon.Position = pelaaja1.Position;
         pelaaja1.Add(pelaaja1.Weapon);
         
@@ -82,16 +98,25 @@ public class My_Megis : PhysicsGame
         }
     }
     
-    //Aseen ampuminen
-    void AmmuAseella(PlatformCharacter pelaaja)
+    // Aseen ampuminen
+    public void AmmuAseella(PlatformCharacter pelaaja)
     {
-        PhysicsObject ammus = pelaaja.Weapon.Shoot();
-
-        if(ammus != null)
+        // Tarkistetaan onko ase olemassa
+        if (pelaaja.Weapon == null)
         {
-            //ammus.Size *= 3;
-            //ammus.Image = ...
-            //ammus.MaximumLifetime = TimeSpan.FromSeconds(2.0);
+            MessageDisplay.Add("Ei asetta käytettävissä!");
+            return;
+        }
+
+        // Ammutaan aseella
+        PhysicsObject ammus = pelaaja.Weapon.Shoot();
+        if (ammus != null)
+        {
+            ammus.Tag = "Ammus";
+            // Voit lisätä halutessasi ominaisuuksia kuten kuvan, koon tai elinajan:
+            // ammus.Image = LoadImage("ammuskuva");
+            // ammus.Size *= 2;
+            // ammus.MaximumLifetime = TimeSpan.FromSeconds(2);
         }
     }
 
@@ -108,5 +133,13 @@ public class My_Megis : PhysicsGame
             zombi.Tag = "Vihu";
             Add(zombi);
         }
+    }
+    
+    void VihuTormaa(PhysicsObject tormaaja, PhysicsObject kohde)
+    {
+        if (kohde.Tag == "Ammus" && tormaaja is Vihu vihu)
+        {
+            vihu.Elamalaskuri.Value--;
+        }    
     }
 }
