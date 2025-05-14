@@ -40,9 +40,12 @@ public class My_Megis : PhysicsGame
         //Pelaajan luonti
         pelaaja1 = new PlatformCharacter(40, 40);
         pelaaja1.Image = LoadImage("tammone_vitun_kreisi_tyyppi");
+        pelaaja1.Tag = "pelaaja";
         Add(pelaaja1);
         
         LuoZombi(3, 300, 10);
+        
+        
         
         Vihu hemmo = new Vihu(30, 35);
         hemmo.X = -10;
@@ -51,6 +54,16 @@ public class My_Megis : PhysicsGame
         hemmo.Tag = "hemmo";
         hemmo.Image = LoadImage("goblininpoikanen");
         AddCollisionHandler(hemmo, VihuTormaa);
+        
+        
+        //Goblinin aivo toiminta (hyvin tyhmä gobolini)
+        FollowerBrain aivot = new FollowerBrain("pelaaja");
+        aivot.Speed = 300;                 // Millä nopeudella kohdetta seurataan
+        aivot.DistanceFar = 600;          // Etäisyys jolla aletaan seurata kohdetta
+        aivot.DistanceClose = 200;        // Etäisyys jolloin ollaan lähellä kohdetta
+        aivot.StopWhenTargetClose = true; // Pysähdytään kun ollaan lähellä kohdetta
+        hemmo.Brain = aivot;
+        
         Add(hemmo);
         
         //Aseen luotni ja sen sijainti
