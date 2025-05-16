@@ -14,9 +14,9 @@ namespace My_Megis;
 /// 
 /// </summary>
 
-public class Vihu : PhysicsObject
+public class Vihu : PlatformCharacter
 {
-    public IntMeter elamalaskuri = new IntMeter(4, 0, 4);
+    public IntMeter elamalaskuri = new IntMeter(3, 0, 3);
     public IntMeter Elamalaskuri { get { return elamalaskuri; } }
 
     public Vihu(double leveys, double korkeus)
@@ -43,28 +43,22 @@ public class My_Megis : PhysicsGame
         pelaaja1.Tag = "pelaaja";
         Add(pelaaja1);
         
-        LuoZombi(3, 300, 10);
-        
-        
-        
         Vihu hemmo = new Vihu(30, 35);
         hemmo.X = -10;
         hemmo.Color = Color.Red;
-        hemmo.Elamalaskuri.Value--;
         hemmo.Tag = "hemmo";
         hemmo.Image = LoadImage("goblininpoikanen");
         AddCollisionHandler(hemmo, VihuTormaa);
         
-        
         //Goblinin aivo toiminta (hyvin tyhmä gobolini)
         FollowerBrain aivot = new FollowerBrain("pelaaja");
-        aivot.Speed = 300;                 // Millä nopeudella kohdetta seurataan
-        aivot.DistanceFar = 600;          // Etäisyys jolla aletaan seurata kohdetta
-        aivot.DistanceClose = 200;        // Etäisyys jolloin ollaan lähellä kohdetta
-        aivot.StopWhenTargetClose = true; // Pysähdytään kun ollaan lähellä kohdetta
+        aivot.Speed = 80;                 // Millä nopeudella kohdetta seurataan
+        aivot.DistanceFar = 10000;          // Etäisyys jolla aletaan seurata kohdetta
+        aivot.DistanceClose = 10;        // Etäisyys jolloin ollaan lähellä kohdetta
         hemmo.Brain = aivot;
         
         Add(hemmo);
+        aivot.Active = true;
         
         //Aseen luotni ja sen sijainti
         pelaaja1.Weapon = new AssaultRifle(30, 10);
@@ -83,7 +77,7 @@ public class My_Megis : PhysicsGame
         
         //Kameran liike pelaajaan
         Camera.Follow(pelaaja1); 
-        Camera.Zoom(2.5); 
+        Camera.Zoom(3); 
         
         //Pelin lopetus napit
         PhoneBackButton.Listen(ConfirmExit, "Lopeta peli");
@@ -109,6 +103,11 @@ public class My_Megis : PhysicsGame
         {
             kohde.Destroy();
         }
+        
+        if (kohde.Tag == "hemmo" && kohde is Vihu vihu)
+        {
+            vihu.Elamalaskuri.Value--;
+        } 
     }
     
     // Aseen ampuminen
@@ -132,21 +131,7 @@ public class My_Megis : PhysicsGame
             // ammus.MaximumLifetime = TimeSpan.FromSeconds(2);
         }
     }
-
-    //Zombin luoti (määrällä ja koordinaateilla)
-    void LuoZombi(int määrä, double XArvo, double YArvo)
-    {
-        for (int i = 0; i < määrä; i++)
-        {
-            PhysicsObject zombi = new PhysicsObject(40, 40);
-            zombi.Shape = Shape.Rectangle;
-            zombi.X = XArvo;
-            zombi.Y = YArvo;
-            zombi.Mass = 15.0;
-            zombi.Tag = "Vihu";
-            Add(zombi);
-        }
-    }
+    
     
     void VihuTormaa(PhysicsObject tormaaja, PhysicsObject kohde)
     {
