@@ -16,7 +16,7 @@ namespace My_Megis;
 
 public class Vihu : PlatformCharacter
 {
-    public IntMeter elamalaskuri = new IntMeter(3, 0, 3);
+    public IntMeter elamalaskuri = new IntMeter(2, 0, 2);
     public IntMeter Elamalaskuri { get { return elamalaskuri; } }
 
     public Vihu(double leveys, double korkeus)
@@ -33,12 +33,14 @@ public class My_Megis : PhysicsGame
     {
         
         //Tason luontia
-        Level.CreateBorders(0, true);
-        Level.Background.Color = Color.SkyBlue;
+        Level.Background.Color = Color.Black;
         Gravity = new Vector(0.0, -981.0);
+        LuoKentta();
         
         //Pelaajan luonti
         pelaaja1 = new PlatformCharacter(40, 40);
+        pelaaja1.X = -500;
+        pelaaja1.Y = -500;
         pelaaja1.Image = LoadImage("tammone_vitun_kreisi_tyyppi");
         pelaaja1.Tag = "pelaaja";
         Add(pelaaja1);
@@ -83,6 +85,27 @@ public class My_Megis : PhysicsGame
         PhoneBackButton.Listen(ConfirmExit, "Lopeta peli");
         Keyboard.Listen(Key.Escape, ButtonState.Pressed, ConfirmExit, "Lopeta peli");
     }
+    
+    void LuoKentta()
+    {
+        //1. Luetaan kuva uuteen ColorTileMappiin.
+        ColorTileMap ruudut = ColorTileMap.FromLevelAsset("Mappi");
+  
+        //2. Kerrotaan mitä aliohjelmaa kutsutaan, kun tietyn värinen pikseli tulee vastaan kuvatiedostossa.
+        ruudut.SetTileMethod(Color.Black,  LuoTaso);
+  
+        //3. Execute luo kentän
+        //   Parametreina leveys ja korkeus
+        ruudut.Execute(17, 15);
+    }
+    
+    void LuoTaso(Vector paikka, double leveys, double korkeus)
+    {
+        PhysicsObject taso = PhysicsObject.CreateStaticObject(leveys, korkeus);
+        taso.Position = paikka;
+        taso.CollisionIgnoreGroup = 1;
+        Add(taso);
+    }
 
     //Pelaajan liike
     public void LiikutaPelaajaa(double vector)
@@ -124,20 +147,19 @@ public class My_Megis : PhysicsGame
         PhysicsObject ammus = pelaaja.Weapon.Shoot();
         if (ammus != null)
         {
+            ammus.IgnoresCollisionResponse = true;
+            ammus.IsUpdated = true;
             ammus.Tag = "Ammus";
-            // Voit lisätä halutessasi ominaisuuksia kuten kuvan, koon tai elinajan:
-            // ammus.Image = LoadImage("ammuskuva");
-            // ammus.Size *= 2;
-            // ammus.MaximumLifetime = TimeSpan.FromSeconds(2);
+            ammus.MaximumLifetime = TimeSpan.FromSeconds(2);  // Varmuuden vuoksi
+            ammus.Size *= 1.5;
+            ammus.CollisionIgnoreGroup = 0;
+            ammus.Velocity = pelaaja.Weapon.AbsoluteAngle.GetVector() * 500;
         }
     }
     
     
     void VihuTormaa(PhysicsObject tormaaja, PhysicsObject kohde)
     {
-        if (kohde.Tag == "Ammus" && tormaaja is Vihu vihu)
-        {
-            vihu.Elamalaskuri.Value--;
-        }    
+           
     }
 }
