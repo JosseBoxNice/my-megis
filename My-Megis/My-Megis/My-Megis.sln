@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "My-Megis", "My-Megis.csproj", "{1EC93CA0-C97B-B15F-276A-A59B6BDBF5C4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1EC93CA0-C97B-B15F-276A-A59B6BDBF5C4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1EC93CA0-C97B-B15F-276A-A59B6BDBF5C4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1EC93CA0-C97B-B15F-276A-A59B6BDBF5C4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1EC93CA0-C97B-B15F-276A-A59B6BDBF5C4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {50EA18B2-250C-40C8-B898-F909600E5B4B}
+	EndGlobalSection
+EndGlobal
